@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ article.title }} - News Portal{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Main Content Column -->
+    <div class="col-lg-8">
+        <!-- Article Header -->
+        <header class="mb-4">
+            <h1 class="fw-bold">{{ article.title }}</h1>
+            <div class="text-muted fst-italic mb-2">
+                Posted on {{ article.created_at|date:"F d, Y" }} by {{ article.author }}
+            </div>
+            <span class="badge bg-secondary">{{ article.category.name }}</span>
+        </header>
+
+        <!-- Article Featured Image -->
+        <figure class="mb-4">
+            {% if article.image %}
+                <img class="img-fluid rounded" src="{{ article.image.url }}" alt="{{ article.title }}">
+            {% else %}
+                <img class="img-fluid rounded" src="{% static 'images/placeholder.jpg' %}" alt="{{ article.title }}">
+            {% endif %}
+        </figure>
+
+        <!-- Article Content -->
+        <section class="mb-5">
+            <p class="fs-5 mb-4">{{ article.content|linebreaks }}</p>
+        </section>
+    </div>
+
+    <!-- Sidebar Column -->
+    <div class="col-lg-4">
+        <!-- Related Articles -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Related Articles</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for related in related_articles %}
+                    <a href="{% url 'article_detail' related.id %}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">{{ related.title }}</h6>
+                            <small>{{ related.created_at|date:"M d" }}</small>
+                        </div>
+                        <small class="text-muted">{{ related.category.name }} | {{ related.author }}</small>
+                    </a>
+                    {% empty %}
+                    <div class="list-group-item">No related articles available</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Widget -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Categories</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="{% url 'category' 'politics' %}" class="text-decoration-none">Politics</a></li>
+                            <li><a href="{% url 'category' 'sports' %}" class="text-decoration-none">Sports</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <ul class="list-unstyled mb-0">
+                            <li><a href="{% url 'category' 'entertainment' %}" class="text-decoration-none">Entertainment</a></li>
+                            <li><a href="{% url 'category' 'technology' %}" class="text-decoration-none">Technology</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
